@@ -1,0 +1,52 @@
+openapi: 3.1.0
+info:
+  title: Real-Time Activity Tracker API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service healthy
+  /activities:
+    post:
+      summary: Queue a user activity event
+      responses:
+        '202':
+          description: Accepted for async processing
+  /users/{user_id}/activities:
+    get:
+      summary: Get recent activities for a specific user
+      parameters:
+        - in: path
+          name: user_id
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Activities fetched
+  /activities/recent:
+    get:
+      summary: Get globally recent activities
+      parameters:
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Activities fetched
